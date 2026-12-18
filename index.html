@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" data-palette="337">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Richard LaConte — Design Engineer</title>
+  <meta name="description" content="I design and build software that fits the way people already work. Two product experiments in email automation at Constant Contact.">
+  <meta name="theme-color" content="#fdfafd">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23531745'/%3E%3Ctext x='6' y='24' font-size='24' fill='white' font-family='serif'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="envelope" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.4"/><path d="m3.5 6.5 8.5 6 8.5-6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 5L19 7"/></symbol>
+</svg>
+<a href="#content" class="skip">Skip to content</a>
+<header class="mast shell">
+  <a href="#work" class="signature">Richard LaConte</a>
+  <nav aria-label="Main">
+    <a href="#work" class="work-link" aria-current="page">Work</a>
+    <a href="#about" class="about-link">About</a>
+    <a class="resume" href="Richard-LaConte-Design-Engineer.pdf" target="_blank" rel="noopener">Résumé <svg aria-hidden="true"><use href="#external"/></svg></a>
+  </nav>
+</header>
+<main id="content" class="shell" tabindex="-1">
+  <section data-page="work">
+    <div class="intro">
+      <p class="label">Design engineer</p>
+      <h1>I design and build software that fits <br class="wide">the way people <em>already work.</em></h1>
+      <p class="lead">At Constant Contact, I simplify email marketing for people who have a small business to run.</p>
+    </div>
+    <section class="work" aria-labelledby="work-title">
+      <h2 class="label line" id="work-title">Live experiments I designed and built</h2>
+      <div class="pair">
+        <a class="study list" href="#welcome-email" aria-label="Read the Welcome email case study">
+          <div class="cover" aria-hidden="true">
+            <div class="welcome-ui">
+              <div class="ui-top">Welcome email <span class="ui-close">×</span></div>
+              <div class="status-line"><span class="dot"></span><div><b>Welcome email is on</b><small>Automatically sent when new contacts join this list.</small></div><i class="switch"></i></div>
+              <div class="mail-preview">
+                <div class="mail-art"><svg><use href="#envelope"/></svg></div>
+                <p>Hey there,</p>
+                <span>So glad you're here. Thanks for joining our list!</span>
+              </div>
+            </div>
+          </div>
+          <h3>Welcome email <svg><use href="#arrow"/></svg></h3>
+          <p>How I put an AI-generated first draft right where small businesses manage signups.</p>
+        </a>
+        <a class="study cart" href="#cart-recovery" aria-label="Read the Cart recovery case study">
+          <div class="cover" aria-hidden="true">
+            <div class="recovery-ui">
+              <div class="ui-top">Recovery status <span class="active-tag">Active</span></div>
+              <div class="reminder chosen">
+                <div class="icon"><svg><use href="#envelope"/></svg></div>
+                <div><b>Email 1: First reminder</b><small><svg><use href="#clock"/></svg>4 hours after the cart is abandoned</small></div>
+                <span class="ui-check"><svg><use href="#check"/></svg></span>
+              </div>
+              <div class="reminder">
+                <div class="icon"><svg><use href="#envelope"/></svg></div>
+                <div><b>Email 2: Second reminder</b><small><svg><use href="#clock"/></svg>20 hours after the first email</small></div>
+              </div>
+            </div>
+          </div>
+          <h3>Cart recovery <svg><use href="#arrow"/></svg></h3>
+          <p>How I helped shop owners see when reminders would send and when they’d stop.</p>
+        </a>
+      </div>
+      <p class="work-result"><strong>Automation creation and activation are up in both experiments.</strong> The design and engineering teams behind these features support bringing setup into the tools people already use.</p>
+    </section>
+  </section>
+  <section data-page="about" class="about" hidden>
+    <p class="label">About me</p>
+    <h1>Hi, I’m <em>Richard.</em></h1>
+    <div class="copy">
+      <p>I’m a software engineer on the Automations team at Constant Contact. I live in Gainesville, Florida, and I’m working toward an M.S. in Computer Science at Georgia Tech, specializing in Human-Computer Interaction.</p>
+      <p>My favorite part of the job is figuring out what we’re asking someone to learn before they can do something useful. When I spot a detour, I like to design an alternative, build it in React and TypeScript, and put it to the test.</p>
+      <p>I started out helping customers debug HTML, CSS, and JavaScript at SharpSpring. Later, I helped move 20 web apps from AngularJS to React at the University of Florida. These days, I work across the interface and the GraphQL backend to make email easier for small businesses.</p>
+      <p><a href="mailto:richl.laconte@gmail.com">richl.laconte@gmail.com</a></p>
+    </div>
+  </section>
+  <article data-page="welcome-email" class="case list" hidden>
+    <a class="back" href="#work"><svg><use href="#arrow"/></svg> All work</a>
+    <div class="case-intro">
+      <p class="label">Constant Contact &nbsp; / &nbsp; Contact lists</p>
+      <h1>A welcome email <em>starts with a list.</em></h1>
+      <p class="lead">A business owner wants to greet everyone who joins their list. Why should they have to know what an automation trigger is?</p>
+      <p class="role">I pitched this idea to my Automations team, then designed and built the experiment myself.</p>
+    </div>
+    <div class="walkthrough" data-study="list"></div>
+    <div class="essays">
+      <section>
+        <h2>Where setup starts</h2>
+        <div class="copy">
+          <p>We’d turned a simple greeting into homework. Someone looking at a contact list had to leave it, find Automations, pick “Added to specific list” from a library of templates, then select the very same list again.</p>
+          <p>I put <strong>Welcome email</strong> next to <strong>Send an email</strong> on the list itself. We already know which list is open, so we can use it to set up the greeting for anyone who joins.</p>
+        </div>
+      </section>
+      <section>
+        <h2>A first draft to review</h2>
+        <div class="copy">
+          <p>Once the list tells us who to welcome and when, the next question for a business owner is <em>What should I say?</em></p>
+          <p>Constant Contact already had an AI email generator. <strong>I decided to bring it into Automations for the first time.</strong> Now when someone opens Welcome email, they get a draft they can review and edit. The greeting stays off until they turn it on.</p>
+        </div>
+      </section>
+      <section>
+        <h2>What the interface knows</h2>
+        <div class="copy">
+          <p>“Added to specific list” describes an event in our system. “Welcome email” describes what the person managing signups wants to send. In HCI, this is <a class="ref" href="https://www.nngroup.com/articles/recognition-and-recall/" target="_blank" rel="noopener noreferrer">recognition over recall</a>. The interface supplies a cue that people would otherwise have to learn and remember.</p>
+          <p>That placement raises a question about the audience. A one-time email might go to everyone on the list. The welcome email goes to new people as they join. I put that explanation beside the switch and kept the On or Off state visible on the list after the preview closes.</p>
+          <figure class="example">
+            <figcaption>Try the switch. This example won’t send email.</figcaption>
+            <button type="button" role="switch" aria-label="Welcome email" aria-checked="false" aria-describedby="switch-copy" id="welcome">
+              <span class="example-line"><b>Welcome email is off</b><small id="switch-copy" aria-live="polite">New contacts who join this list will not receive a welcome email.</small></span>
+              <i class="switch" aria-hidden="true"></i>
+            </button>
+          </figure>
+        </div>
+      </section>
+      <section class="results">
+        <h2>Results so far</h2>
+        <div class="copy">
+          <p class="finding"><strong>Creation and activation are both up for welcome email automations.</strong></p>
+          <p>I track these separately because the product now handles most of the setup, including the first draft. Activation tells me the person managing the list chose to turn on the greeting for new subscribers.</p>
+          <p class="disclosure">The experiment is live. Exact figures are confidential.</p>
+        </div>
+      </section>
+    </div>
+    <a class="next" href="#cart-recovery"><span class="label">Next case study</span><span>Cart recovery <svg><use href="#arrow"/></svg></span></a>
+  </article>
+  <article data-page="cart-recovery" class="case cart" hidden>
+    <a class="back" href="#work"><svg><use href="#arrow"/></svg> All work</a>
+    <div class="case-intro">
+      <p class="label">Constant Contact &nbsp; / &nbsp; Shopify integration</p>
+      <h1>Cart recovery <em>without the guesswork.</em></h1>
+      <p class="lead">A shop owner is about to let software send emails on their behalf. What will shoppers get, when will they get it, and what makes the follow-ups stop?</p>
+      <p class="role">I proposed, designed, and built this live experiment. The walkthrough shows my earlier prototype.</p>
+    </div>
+    <div class="walkthrough" data-study="cart"></div>
+    <div class="essays">
+      <section>
+        <h2>The product decision</h2>
+        <div class="copy">
+          <p>The Shopify integration already had a shortcut. It said “Automate your outreach” and took owners to a library of paths. To follow up on one abandoned cart, they had to choose among templates for SMS, location, cart value, and a basic sequence.</p>
+          <p>I replaced that shortcut with <strong>Recover abandoned carts automatically</strong> and a preview. Now the person managing the store can review two ready-made emails inside the integration. They can edit either message before turning on the series.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Making the rules visible</h2>
+        <div class="copy">
+          <p>The old builder showed delays as separate steps on a diagram. I put the timing beside each reminder and spelled out the rule that stops the second email if the shopper buys after the first. Imagine a shopper who leaves a cart at noon.</p>
+          <figure class="timeline">
+            <figcaption>Try the stop rule in this example.</figcaption>
+            <label class="purchase"><input id="purchased" type="checkbox" aria-controls="second"><span>The shopper buys at 5 pm</span></label>
+            <div><span class="hour">4 pm</span><span><strong>First reminder</strong><small>Four hours after the shopper leaves.</small></span></div>
+            <div id="second" aria-live="polite" aria-atomic="true"><span class="hour">Noon<br>tomorrow</span><span><strong>Second reminder</strong><small>Twenty hours after the first email.</small></span></div>
+          </figure>
+          <p>The hard part is knowing what the software will do once you commit. In HCI, the gap between the system’s state and what someone understands is the <a class="ref" href="https://www.nngroup.com/articles/two-ux-gulfs-evaluation-execution/" target="_blank" rel="noopener noreferrer">gulf of evaluation</a>. I paired <strong>Turn on</strong> with an explicit Off state. After activation, the panel says both emails are active and offers <strong>Disable</strong> in the same place.</p>
+          <p>I caught a mismatch in my prototype. Selecting the second reminder updates the message but leaves “First reminder” in the heading. That makes it hard to tell which email you’re about to edit. The heading, timing, and preview all need to follow the same selection.</p>
+        </div>
+      </section>
+      <section class="results">
+        <h2>Results so far</h2>
+        <div class="copy">
+          <p class="finding"><strong>Creation and activation are both up for cart recovery automations.</strong></p>
+          <p>A shop owner can read both reminders, check the timing, and leave everything off. That’s why I track activation alongside creation. It tells me when a shop owner has decided to let those emails go out on the store’s behalf.</p>
+          <p class="disclosure">The experiment is live. Exact figures are confidential.</p>
+        </div>
+      </section>
+    </div>
+    <a class="next" href="#welcome-email"><span class="label">Other case study</span><span>Welcome email <svg><use href="#arrow"/></svg></span></a>
+  </article>
+</main>
+<footer class="shell"><a href="mailto:richl.laconte@gmail.com">richl.laconte@gmail.com <svg><use href="#external"/></svg></a><span>Gainesville, Florida</span></footer>
+<template id="walk">
+  <section class="demo">
+    <div class="demo-head">
+      <h2>Walkthrough</h2>
+      <div class="modes" role="group" aria-label="Compare versions">
+        <button data-mode="before" aria-pressed="false">Before</button>
+        <button data-mode="after" aria-pressed="true">After</button>
+      </div>
+    </div>
+    <div class="show">
+      <div class="screen"><video playsinline controls muted preload="metadata"></video></div>
+      <div class="chapters" role="group" aria-label="Jump to a decision"></div>
+    </div>
+    <div class="demo-note">Edited, silent excerpts. Switch versions to compare the same decision.</div>
+    <div class="sr" role="status"></div>
+  </section>
+</template>
+<script src="portfolio.js"></script>
+</body></html>
