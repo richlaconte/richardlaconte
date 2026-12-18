@@ -115,6 +115,8 @@ video:fullscreen{background:#000}
 .copy a{text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:4px;color:var(--accent)}
 .copy a:hover{text-decoration-color:currentColor}
 .copy strong{font-weight:650;color:var(--ink)}
+.copy .prototype-note{margin-top:24px;border-left:3px solid var(--recovery);padding-left:16px;color:var(--muted);font-size:16px;line-height:1.55;letter-spacing:normal}
+.copy .prototype-note strong{color:var(--accent)}
 .copy figure{border-radius:9px;background:var(--tint);margin:26px 0;padding:25px 30px;color:var(--ink)}
 .example{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:650;line-height:1.5}
 .example small,.timeline small{margin-top:3px;font-size:15px;font-weight:440;color:var(--text)}
