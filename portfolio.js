@@ -34,7 +34,7 @@ const footage = {
   }
 };
 const pages=[...document.querySelectorAll('[data-page]')];
-const titles={'work':'Richard LaConte — Design Engineer','about':'About — Richard LaConte','welcome-email':'Welcome email — Richard LaConte','cart-recovery':'Cart recovery — Richard LaConte'};
+const titles={'work':'Richard LaConte, design engineer','about':'About Richard LaConte','welcome-email':'Welcome email, by Richard LaConte','cart-recovery':'Cart recovery, by Richard LaConte','velocitime':'Velocitime, by Richard LaConte'};
 const main=document.querySelector('main');
 const singleFile = document.getElementById('offline-media');
 const sources = singleFile ? JSON.parse(singleFile.textContent) : null;
@@ -77,13 +77,13 @@ function mountPlayer(root) {
     data=footage[name+'-'+version];
     modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
     const versionLabel=version==='before'?'Before':'After';
-    video.setAttribute('aria-label',(name==='list'?'Welcome email':'Cart recovery')+' — '+versionLabel+', edited screen recording without audio');
+    video.setAttribute('aria-label',(name==='list'?'Welcome email':'Cart recovery')+', '+versionLabel+', edited screen recording without audio');
     navigate.id='steps-'+name;
     video.setAttribute('aria-describedby',navigate.id);
     navigate.replaceChildren();
     data.scenes.forEach(([title,desc],i)=>{
       const button=document.createElement('button');
-      button.innerHTML='<span class="num">0'+(i+1)+'</span><span><strong>'+title+'</strong><span class="description">'+desc+'</span></span>';
+      button.innerHTML='<span class="num">'+(i+1)+'</span><span><strong>'+title+'</strong><span class="description">'+desc+'</span></span>';
       button.addEventListener('click',()=>seek(i,true));
       navigate.append(button);
     });
@@ -107,7 +107,7 @@ function mountPlayer(root) {
     if(n!==scene)current(n);
   });
   video.addEventListener('error',()=>{note.textContent='This recording could not load. The three steps describe each interaction.'});
-  choose('after');
+  choose(root.dataset.start||'after');
 }
 function route(reset) {
   const hash=location.hash.slice(1);
@@ -131,21 +131,155 @@ window.addEventListener('hashchange',()=>route(true));
 route(false);
 
 // These two small examples run locally. They have no connection to a live store or contact list.
-const welcome=document.querySelector('#welcome');
-welcome.addEventListener('click',()=>{
-  const enabled=welcome.getAttribute('aria-checked')!=='true';
-  welcome.setAttribute('aria-checked',String(enabled));
-  welcome.querySelector('b').textContent=enabled?'Welcome email is on':'Welcome email is off';
-  document.getElementById('switch-copy').textContent=enabled
-    ? 'Automatically sent when new contacts join this list.'
-    : 'New contacts who join this list will not receive a welcome email.';
+document.querySelectorAll('[data-welcome]').forEach(control=>{
+  control.addEventListener('click',()=>{
+    const enabled=control.getAttribute('aria-checked')!=='true';
+    control.setAttribute('aria-checked',String(enabled));
+    control.querySelector('b').textContent=enabled?'Welcome email is on':'Welcome email is off';
+    control.querySelector('small').textContent=enabled
+      ? 'Automatically sent when new contacts join this list.'
+      : 'New contacts who join this list will not receive a welcome email.';
+  });
 });
-const purchased=document.querySelector('#purchased'),second=document.querySelector('#second');
-function updateSchedule() {
-  const bought=purchased.checked;
-  second.querySelector('strong').textContent=bought?'Second reminder canceled':'Second reminder';
-  second.querySelector('small').textContent=bought?'The shopper already bought the item. No further email goes out.':'Twenty hours after the first email.';
-  second.classList.toggle('skip-reminder',bought);
+function stopRule(checkbox,reminder,title,copy) {
+  const heading=reminder.querySelector('strong,b'),detail=reminder.querySelector('small');
+  const original=[heading.textContent,detail.textContent];
+  const update=()=>{
+    [heading.textContent,detail.textContent]=checkbox.checked?[title,copy]:original;
+    reminder.classList.toggle('skip-reminder',checkbox.checked);
+  };
+  checkbox.addEventListener('change',update);
+  update();
 }
-purchased.addEventListener('change',updateSchedule);
-updateSchedule();
+stopRule(document.querySelector('#purchased'),document.querySelector('#second'),'Second reminder canceled','The shopper already bought the item. No further email goes out.');
+
+// Homepage recordings load and play only while they're on screen.
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const narrow=matchMedia('(max-width: 700px)');
+document.querySelectorAll('.recording:not(.still)').forEach(box=>{
+  const video=box.querySelector('video'),button=box.querySelector('.playback');
+  const [from,to]=video.dataset.narrow.split(',').map(Number);
+  const name=button.getAttribute('aria-label').replace('Play ','');
+  let wanted=!still;
+  const play=()=>{
+    if(!video.src)video.src=resource(video.dataset.src,'video/mp4');
+    video.play().catch(()=>{});
+  };
+  const label=()=>{
+    const text=video.paused?'Play':'Pause';
+    button.textContent=text;
+    button.setAttribute('aria-label',text+' '+name);
+  };
+  // Phones show a crop, so they loop the part that happens inside it.
+  const keepInCrop=()=>{
+    if(narrow.matches&&(video.currentTime<from||video.currentTime>to))video.currentTime=from;
+  };
+  video.addEventListener('loadedmetadata',keepInCrop);
+  video.addEventListener('timeupdate',keepInCrop);
+  video.addEventListener('play',label);
+  video.addEventListener('pause',label);
+  button.addEventListener('click',()=>{
+    wanted=video.paused;
+    if(wanted)play();else video.pause();
+  });
+  new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting)video.pause();
+    else if(wanted)play();
+  },{threshold:.4}).observe(box);
+});
+document.querySelectorAll('[name=palette]').forEach(input=>{
+  const apply=()=>{if(input.checked)document.documentElement.dataset.palette=input.value};
+  input.addEventListener('change',apply);
+  apply();
+});
+
+// The typed bar from the Velocitime redesign. Names match from the start of any word.
+const typed=document.querySelector('#typed');
+const projectNames=['Harbor Point','County Office','Elm Street','North Park'];
+const workTypes=['Design','Permitting','Construction'];
+const dayNames=['Today','Yesterday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+function readEntry(text) {
+  let minutes=null,project=null,work=null,day=null;
+  const rest=[];
+  for(const word of text.toLowerCase().split(/\s+/).filter(Boolean)) {
+    const clock=word.match(/^(\d{1,2}):([0-5]\d)$/),amount=word.match(/^(\d+(?:\.\d+)?|\.\d+)(h|hr|hrs|m|min|mins)?$/);
+    if(minutes===null&&clock){minutes=+clock[1]*60+ +clock[2];continue;}
+    if(minutes===null&&amount){minutes=Math.round(+amount[1]*(amount[2]&&amount[2][0]==='m'?1:60));continue;}
+    const starts=name=>word.length>1&&name.toLowerCase().startsWith(word);
+    if(project&&project.toLowerCase().split(' ').some(part=>part===word))continue;
+    const foundDay=!day&&word.length>2&&dayNames.find(starts);
+    if(foundDay){day=foundDay;continue;}
+    const foundProject=!project&&word.length>2&&projectNames.find(name=>name.split(' ').some(starts));
+    if(foundProject){project=foundProject;continue;}
+    const foundWork=!work&&word.length>2&&workTypes.find(starts);
+    if(foundWork){work=foundWork;continue;}
+    rest.push(word);
+  }
+  return {minutes,project,work:work||'Design',day:day||'Today',rest:rest.join(' ')};
+}
+const duration=minutes=>Math.floor(minutes/60)+':'+String(minutes%60).padStart(2,'0');
+function node(tag,text,className) {
+  const element=document.createElement(tag);
+  if(text)element.textContent=text;
+  if(className)element.className=className;
+  return element;
+}
+{
+  const input=typed.querySelector('input'),save=typed.querySelector('[type=submit]');
+  const result=typed.querySelector('.typed-result'),saved=document.querySelector('.typed-saved');
+  let entry=null;
+  const read=()=>{
+    entry=null;
+    result.replaceChildren();
+    const text=input.value.trim();
+    if(text) {
+      const found=readEntry(text);
+      if(!found.project&&found.rest) {
+        result.append(node('p','No project matches “'+found.rest+'”.'+(found.minutes?' The '+duration(found.minutes)+' is kept.':'')+' Pick one:'));
+        const choices=node('div','','typed-examples');
+        projectNames.forEach(name=>{
+          const choice=node('button',name);
+          choice.type='button';
+          choice.addEventListener('click',()=>{
+            input.value=[found.minutes?duration(found.minutes):'',name,found.work,found.day].filter(Boolean).join(' ').toLowerCase();
+            read();
+            input.focus();
+          });
+          choices.append(choice);
+        });
+        result.append(choices);
+      } else if(!found.project)result.append(node('p','Now add a project.'));
+      else if(!found.minutes)result.append(node('p','Now add a duration, like 1.5, 1:30, or 90m.'));
+      else {
+        entry=found;
+        const list=node('dl');
+        [['Duration',duration(found.minutes)],['Project',found.project],['Work type',found.work],['Day',found.day],['Note',found.rest]].forEach(([name,value])=>{
+          if(!value)return;
+          const item=node('div');
+          item.append(node('dt',name),node('dd',value));
+          list.append(item);
+        });
+        result.append(list);
+        if(found.minutes>720)result.append(node('p','That’s more than 12 hours in one entry. You can still save it.'));
+      }
+    }
+    save.disabled=!entry;
+  };
+  input.addEventListener('input',read);
+  typed.querySelectorAll('.typed-row~.typed-examples button').forEach(button=>button.addEventListener('click',()=>{input.value=button.textContent;read();input.focus();}));
+  typed.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(!entry)return;
+    const item=node('li'),undo=node('button','Undo');
+    const text=duration(entry.minutes)+' on '+entry.project+', '+entry.work+', '+entry.day.toLowerCase().replace(/^(?!today|yesterday)./,letter=>letter.toUpperCase());
+    undo.type='button';
+    undo.setAttribute('aria-label','Undo '+text);
+    undo.addEventListener('click',()=>{item.remove();input.focus();});
+    item.append(node('span',text),undo);
+    saved.prepend(item);
+    input.value='';
+    read();
+    result.append(node('p','Saved.'));
+    input.focus();
+  });
+}
