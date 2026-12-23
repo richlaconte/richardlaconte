@@ -224,12 +224,30 @@ footer.shell{align-items:flex-start;gap:20px 40px}
 .next{display:block;width:100%;margin:0;border-top:2px solid var(--ink);padding-top:22px;text-decoration:none}
 .next:hover{text-decoration:underline}
 footer.shell{border-top:0}
+@media(min-width:701px){.contact{flex:none}}
 @media(max-width:700px){
   .caption{margin-bottom:20px}
   .essays section{grid-template-columns:minmax(0,1fr);gap:16px}
   .essays section>.copy{grid-column:1}.essays h2{margin:0}
   .essays section>.shot{margin-top:8px}
   .shot.bug:not(.small) img{aspect-ratio:760/516;object-position:0 0}
+}
+
+/* Each group has a heading and intro across the top. Each case study in it is a row,
+   with its text on the left and its recording or image on the right. */
+.group{border-top:2px solid var(--ink);padding-top:22px}
+.group>.caption{margin-bottom:clamp(36px,3.6vw,52px)}
+.group .study{border-top:1px solid var(--control);padding-top:22px}
+.group .study+.study{margin-top:clamp(40px,4vw,58px)}
+.group .study .caption a:after{top:-1px}
+.group+.group{margin-top:clamp(84px,9vw,136px)}
+.caption h3{margin:0;font:440 clamp(24px,2vw,28px)/1.15 var(--serif);letter-spacing:-.028em}
+@media(max-width:700px){.group .study .caption{gap:8px}}
+@media(min-width:900px){
+  .group .study{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);column-gap:4%;align-items:start}
+  .group .study .caption{display:block;margin:0}
+  .group .study .caption p{margin-top:12px;font-size:17px}
+  .group .study .caption .fact{font-size:15px}
 }
 
 /* Optional Wada combinations. Change data-palette on the html element to preview. */

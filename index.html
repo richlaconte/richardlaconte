@@ -27,16 +27,23 @@
 <main id="content" class="shell" tabindex="-1">
   <section data-page="work">
     <div class="intro">
-      <h1>I design and build software that fits the way people already work.</h1>
-      <p class="lead">I’m a software engineer at Constant Contact who designs what I build. Lately, I’ve been simplifying email marketing for people who have a small business to run.</p>
+      <h1>Good software gives you time, not tools.</h1>
+      <p class="lead">I’m a software engineer who designs what I build. Lately, I’ve been simplifying email marketing for people who have a small business to run.</p>
     </div>
     <section class="work" aria-label="Work">
+      <section class="group">
+        <div class="caption">
+          <h2>Automations, everywhere and nowhere</h2>
+          <div>
+            <p>I started a push at Constant Contact to rethink Automations. Instead of a separate place with its own tools to learn, automations become extensions of the features people already use. They don’t need to know they’re using one. These two live experiments are examples.</p>
+          </div>
+        </div>
       <article class="study">
         <div class="caption">
-          <h2><a href="#welcome-email">Welcome email</a></h2>
+          <h3><a href="#welcome-email">Welcome email</a></h3>
           <div>
             <p>I put the welcome email on the contact list, with an AI draft ready to review. Before, you had to leave the list, find the right automation template, and pick the same list again.</p>
-            <p class="fact">Constant Contact. Live experiment. Automation creation and activation are up.</p>
+            <p class="fact">Contact lists. Automation creation and activation are up.</p>
           </div>
         </div>
         <div class="recording list">
@@ -46,10 +53,10 @@
       </article>
       <article class="study">
         <div class="caption">
-          <h2><a href="#cart-recovery">Cart recovery</a></h2>
+          <h3><a href="#cart-recovery">Cart recovery</a></h3>
           <div>
             <p>Shop owners can read both reminders, see when each one sends, and see what stops the second. This is my early prototype, and it has a bug I explain in the case study.</p>
-            <p class="fact">Constant Contact, Shopify integration. Live experiment. Automation creation and activation are up.</p>
+            <p class="fact">Shopify integration. Automation creation and activation are up.</p>
           </div>
         </div>
         <div class="recording cart">
@@ -57,22 +64,31 @@
           <button type="button" class="playback" aria-label="Play the Cart recovery recording">Play</button>
         </div>
       </article>
-      <article class="study">
+      </section>
+      <section class="group">
         <div class="caption">
-          <h2><a href="#velocitime">Velocitime</a></h2>
+          <h2>Velocitime</h2>
           <div>
-            <p>Velocitime turns Google and Outlook calendars into timesheets and invoices. It’s the project I’m most proud of. I built most of it before I worked with AI and before I started pursuing design, and now I’m redesigning it.</p>
-            <p class="fact">Web app lead since 2021. React, TypeScript, Node.js, Azure.</p>
+            <p>Velocitime turns Google and Outlook calendars into timesheets and invoices. I’ve led the web app since 2021, and it’s the project I’m most proud of. I built most of it before I worked with AI and before I started pursuing design.</p>
           </div>
         </div>
-        <div class="recording still"><img src="media/velocitime-calendar.jpg" width="1728" height="930" loading="lazy" alt="Velocitime’s week view, with each block of time assigned to a project."></div>
-      </article>
+        <article class="study">
+          <div class="caption">
+            <h3><a href="#velocitime">Calendars into timesheets</a></h3>
+            <div>
+              <p>A user in her 70s who often has trouble with technology was proficient immediately. Adding time by hand still takes too many fields, so I’m redesigning it.</p>
+              <p class="fact">React, TypeScript, Node.js, Azure.</p>
+            </div>
+          </div>
+          <div class="recording still"><img src="media/velocitime-calendar.jpg" width="1728" height="930" loading="lazy" alt="Velocitime’s week view, with each block of time assigned to a project."></div>
+        </article>
+      </section>
     </section>
   </section>
   <section data-page="about" class="about" hidden>
     <h1>I have a degree in history and a job in software.</h1>
     <div class="copy">
-      <p>I’m a software engineer on the Automations team at Constant Contact. I live in Gainesville, Florida, and I’m working toward an M.S. in Computer Science at Georgia Tech, specializing in Human-Computer Interaction.</p>
+      <p>I’m a software engineer on the Automations team at Constant Contact, where I started a push to build automations into the features people already use. I live in Gainesville, Florida, and I’m working toward an M.S. in Computer Science at Georgia Tech, specializing in Human-Computer Interaction.</p>
       <p>My favorite part of the job is figuring out what we’re asking someone to learn before they can do something useful. When I spot a detour, I like to design an alternative, build it in React and TypeScript, and put it to the test.</p>
       <p>After college I earned a programming certificate and started out helping customers debug HTML, CSS, and JavaScript at SharpSpring. Later, I helped move 20 web apps from AngularJS to React at the University of Florida. These days, I work across the interface and the GraphQL backend to make email easier for small businesses.</p>
       <p>Outside my day job, I’ve led development of <a href="#velocitime">Velocitime</a> since 2021. Most of that work came before I started pursuing design.</p>
@@ -88,6 +104,13 @@
     </div>
     <div class="walkthrough" data-study="list" data-start="before"></div>
     <div class="essays">
+      <section>
+        <h2>Everywhere and nowhere</h2>
+        <div class="copy">
+          <p>Automations had always been its own part of Constant Contact, and the company kept adding tools and features to it. I started a push to rethink how it works within the rest of the product.</p>
+          <p>I call the idea “everywhere and nowhere.” Automations can be everywhere, as extensions of the features people already use. They’re also nowhere, because people don’t need to know they’re using one. Here, that meant starting from the contact list. In <a href="#cart-recovery">Cart recovery</a>, it meant starting from the Shopify integration.</p>
+        </div>
+      </section>
       <section>
         <h2>I moved setup to the list</h2>
         <div class="copy">
@@ -146,6 +169,7 @@
         <div class="copy">
           <p>The Shopify integration already had a shortcut. It said “Automate your outreach” and took owners to a library of paths. To follow up on one abandoned cart, they had to choose among templates for SMS, location, cart value, and a basic sequence.</p>
           <p>I replaced that shortcut with <strong>Recover abandoned carts automatically</strong> and a preview. Now the person managing the store can review two ready-made emails inside the integration. They can edit either message before turning on the series.</p>
+          <p>It’s the same “everywhere and nowhere” idea behind <a href="#welcome-email">Welcome email</a>. The automation is part of the integration, so a shop owner doesn’t have to know it’s an automation.</p>
         </div>
       </section>
       <section>
@@ -238,7 +262,7 @@
     <a class="next" href="#welcome-email">Next: Welcome email</a>
   </article>
 </main>
-<footer class="shell"><div class="contact"><a href="mailto:richl.laconte@gmail.com">richl.laconte@gmail.com</a><a href="https://github.com/richlaconte" target="_blank" rel="noopener">GitHub</a></div><fieldset class="palettes"><legend>Colors from Sanzo Wada’s <cite>A Dictionary of Color Combinations</cite></legend><div>
+<footer class="shell"><div class="contact"><a href="mailto:richl.laconte@gmail.com">richl.laconte@gmail.com</a><a href="https://www.linkedin.com/in/richard-laconte-ba8836156/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/richlaconte" target="_blank" rel="noopener">GitHub</a></div><fieldset class="palettes"><legend>Colors from Sanzo Wada’s <cite>A Dictionary of Color Combinations</cite></legend><div>
   <label><input type="radio" name="palette" value="337" checked> 337</label>
   <label><input type="radio" name="palette" value="288"> 288</label>
   <label><input type="radio" name="palette" value="314"> 314</label>
