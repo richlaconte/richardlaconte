@@ -47,7 +47,7 @@
           </div>
         </div>
         <div class="recording list">
-          <video muted loop playsinline preload="none" poster="media/list-poster.jpg" data-src="media/list-after.mp4" data-narrow="4.6,12.6" aria-label="Screen recording: turning on a welcome email from a contact list in Constant Contact"></video>
+          <video muted loop playsinline preload="none" poster="media/list-poster.jpg" data-src="media/list-after.mp4" aria-label="Screen recording: turning on a welcome email from a contact list in Constant Contact"></video>
           <button type="button" class="playback" aria-label="Play the Welcome email recording">Play</button>
         </div>
       </article>
@@ -60,7 +60,7 @@
           </div>
         </div>
         <div class="recording cart">
-          <video muted loop playsinline preload="none" poster="media/cart-poster.jpg" data-src="media/cart-after.mp4" data-narrow="6.3,14.8" aria-label="Screen recording: reviewing two cart reminders and turning them on in the Shopify integration"></video>
+          <video muted loop playsinline preload="none" poster="media/cart-poster.jpg" data-src="media/cart-after.mp4" aria-label="Screen recording: reviewing two cart reminders and turning them on in the Shopify integration"></video>
           <button type="button" class="playback" aria-label="Play the Cart recovery recording">Play</button>
         </div>
       </article>
@@ -280,11 +280,21 @@
     </div>
     <div class="show">
       <div class="screen"><video playsinline controls muted preload="metadata"></video></div>
+      <button type="button" class="enlarge">View larger</button>
       <div class="chapters" role="group" aria-label="Jump to a decision"></div>
     </div>
     <div class="demo-note">Edited, silent excerpts. Switch versions to compare the same decision.</div>
     <div class="sr" role="status"></div>
   </section>
 </template>
+<dialog class="viewer">
+  <div class="viewer-bar">
+    <button type="button" class="viewer-play">Pause</button>
+    <button type="button" class="viewer-zoom">Show all</button>
+    <button type="button" class="viewer-close">Close</button>
+  </div>
+  <div class="viewer-stage" tabindex="0" role="group" aria-label="Enlarged view"></div>
+  <p class="viewer-hint"></p>
+</dialog>
 <script src="portfolio.js"></script>
 </body></html>

@@ -93,6 +93,7 @@ function mountPlayer(root) {
       if(loading!==id)return;
       if(selected)video.currentTime=data.points[selected]+.06;
     };
+    video.dataset.src=data.file;
     video.src=resource(data.file,'video/mp4');
     video.preload='auto';
     video.load();
@@ -107,8 +108,96 @@ function mountPlayer(root) {
     if(n!==scene)current(n);
   });
   video.addEventListener('error',()=>{note.textContent='This recording could not load. The three steps describe each interaction.'});
+  root.querySelector('.enlarge').addEventListener('click',()=>enlarge(video));
   choose(root.dataset.start||'after');
 }
+// The larger view, for phones. Where the action is in each recording: [seconds, how far across].
+const action={
+  'media/list-after.mp4':[[0,.75],[4.25,.5],[12.6,.75]],
+  'media/list-before.mp4':[[0,.25],[3,.5],[5.2,.35],[10.6,.5],[14.6,.7],[18.4,.5],[24.4,.75],[28,.3]],
+  'media/cart-after.mp4':[[0,.3],[12.2,.7],[14.4,.3]],
+  'media/cart-before.mp4':[[0,.3],[1.2,.75],[2.8,.6],[6.2,.3],[14.4,.65],[19.6,.75]]
+};
+const viewer=document.querySelector('.viewer'),stage=viewer.querySelector('.viewer-stage');
+const zoomButton=viewer.querySelector('.viewer-zoom'),playButton=viewer.querySelector('.viewer-play');
+const upright=matchMedia('(orientation: portrait)'),calm=matchMedia('(prefers-reduced-motion: reduce)');
+let shown,origin,wasPlaying,follow;
+function lookAt(across,smooth) {
+  stage.scrollTo({left:across*stage.scrollWidth-stage.clientWidth/2,behavior:smooth&&!calm.matches?'smooth':'instant'});
+}
+function zoom(on) {
+  viewer.toggleAttribute('data-zoomed',on);
+  zoomButton.textContent=on?'Show all':'Zoom in';
+  viewer.querySelector('.viewer-hint').textContent=on?'Swipe to look around, or turn your phone to see it all.':'Turn your phone sideways to make it bigger.';
+  follow=null;
+  if(on)shown.localName==='video'?track():lookAt(0);
+}
+// While a recording is zoomed in, the view moves with it until the visitor takes over.
+function track() {
+  if(follow===false||!viewer.hasAttribute('data-zoomed'))return;
+  const [,across]=action[origin.dataset.src].findLast(([from])=>shown.currentTime>=from);
+  if(across===follow)return;
+  lookAt(across,follow!==null);
+  follow=across;
+}
+function enlarge(source) {
+  const isVideo=source.localName==='video';
+  origin=source;
+  shown=document.createElement(isVideo?'video':'img');
+  if(isVideo){
+    wasPlaying=!source.paused;
+    source.pause();
+    Object.assign(shown,{muted:true,loop:true,playsInline:true,poster:source.poster});
+    shown.setAttribute('aria-label',source.getAttribute('aria-label'));
+    const label=()=>{playButton.textContent=shown.paused?'Play':'Pause'};
+    shown.addEventListener('play',label);
+    shown.addEventListener('pause',label);
+    shown.addEventListener('timeupdate',track);
+    const from=source.currentTime;
+    shown.addEventListener('loadedmetadata',()=>{shown.currentTime=from},{once:true});
+    shown.src=resource(source.dataset.src,'video/mp4');
+    label();
+    if(wasPlaying||!calm.matches)shown.play().catch(()=>{});
+  }else{
+    shown.src=source.currentSrc||source.src;
+    shown.alt=source.alt;
+  }
+  shown.style.setProperty('--ratio',isVideo?2048/1056:source.getAttribute('width')/source.getAttribute('height'));
+  playButton.hidden=!isVideo;
+  stage.replaceChildren(shown);
+  viewer.setAttribute('aria-label',isVideo?'Recording':'Screenshot');
+  viewer.showModal();
+  viewer.querySelector('.viewer-close').focus();
+  zoom(upright.matches);
+  // The phone's Back button closes the view instead of leaving the page.
+  history.pushState({viewer:true},'');
+}
+for(const type of ['pointerdown','wheel','keydown'])stage.addEventListener(type,()=>{follow=false},{passive:true});
+zoomButton.addEventListener('click',()=>zoom(!viewer.hasAttribute('data-zoomed')));
+playButton.addEventListener('click',()=>{if(shown.paused)shown.play().catch(()=>{});else shown.pause()});
+viewer.querySelector('.viewer-close').addEventListener('click',()=>viewer.close());
+upright.addEventListener('change',()=>{if(viewer.open)zoom(upright.matches)});
+window.addEventListener('popstate',()=>{if(viewer.open)viewer.close()});
+viewer.addEventListener('close',()=>{
+  if(shown.localName==='video'){
+    if(origin.src)origin.currentTime=shown.currentTime;
+    shown.pause();
+    if(wasPlaying)origin.play().catch(()=>{});
+  }
+  stage.replaceChildren();
+  if(history.state?.viewer)history.back();
+});
+document.querySelectorAll('.recording>video,.recording>img,.shot:not(.small)>img').forEach(source=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='enlarge';
+  button.textContent='View larger';
+  button.addEventListener('click',()=>enlarge(source));
+  (source.localName==='video'?source.parentElement.querySelector('.playback'):source).after(button);
+  // On the homepage a tap on the picture opens the case study, so only the button enlarges there.
+  if(source.closest('.shot'))source.addEventListener('click',()=>{if(button.offsetParent)enlarge(source)});
+});
+
 function route(reset) {
   const hash=location.hash.slice(1);
   const key=Object.hasOwn(titles,hash)?hash:'work';
@@ -155,13 +244,12 @@ stopRule(document.querySelector('#purchased'),document.querySelector('#second'),
 
 // Homepage recordings load and play only while they're on screen.
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const narrow=matchMedia('(max-width: 700px)');
 document.querySelectorAll('.recording:not(.still)').forEach(box=>{
   const video=box.querySelector('video'),button=box.querySelector('.playback');
-  const [from,to]=video.dataset.narrow.split(',').map(Number);
   const name=button.getAttribute('aria-label').replace('Play ','');
   let wanted=!still;
   const play=()=>{
+    if(viewer.open)return;
     if(!video.src)video.src=resource(video.dataset.src,'video/mp4');
     video.play().catch(()=>{});
   };
@@ -170,12 +258,6 @@ document.querySelectorAll('.recording:not(.still)').forEach(box=>{
     button.textContent=text;
     button.setAttribute('aria-label',text+' '+name);
   };
-  // Phones show a crop, so they loop the part that happens inside it.
-  const keepInCrop=()=>{
-    if(narrow.matches&&(video.currentTime<from||video.currentTime>to))video.currentTime=from;
-  };
-  video.addEventListener('loadedmetadata',keepInCrop);
-  video.addEventListener('timeupdate',keepInCrop);
   video.addEventListener('play',label);
   video.addEventListener('pause',label);
   button.addEventListener('click',()=>{

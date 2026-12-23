@@ -171,9 +171,9 @@ video:fullscreen{background:#000}
 footer.shell{align-items:flex-start;gap:20px 40px}
 @media(max-width:700px){
   .caption{grid-template-columns:1fr}.caption{margin-top:18px}.caption p{font-size:17px}
-  .recording{aspect-ratio:auto}.recording video{height:auto;aspect-ratio:1}
-  .playback{position:relative;right:auto;bottom:auto;display:block;width:100%;min-height:44px;border-radius:0}
-    .recording.list video{object-position:50% 50%}.recording.cart video{object-position:21% 50%}
+  .recording{aspect-ratio:auto}.recording video{height:auto;aspect-ratio:2048/1040}
+  .recording{display:flex;flex-wrap:wrap}
+  .recording>button{position:relative;z-index:2;right:auto;bottom:auto;flex:1;min-height:44px;margin:0;border-radius:0}
 }
 
 /* Velocitime */
@@ -202,9 +202,6 @@ footer.shell{align-items:flex-start;gap:20px 40px}
 .typed-saved button{font-weight:620;color:var(--accent);text-decoration:underline;text-underline-offset:3px;min-width:44px;min-height:24px}
 
 @media(max-width:700px){
-  /* Wide screenshots show their most useful part instead of shrinking. */
-  .recording.still img,.shot:not(.small) img{aspect-ratio:1;object-fit:cover;object-position:28% 0}
-  .shot img[src*=timesheet]{object-position:22% 0}
 }
 
 /* Structure. A dark line starts each project, a light line starts each section inside one.
@@ -230,7 +227,6 @@ footer.shell{border-top:0}
   .essays section{grid-template-columns:minmax(0,1fr);gap:16px}
   .essays section>.copy{grid-column:1}.essays h2{margin:0}
   .essays section>.shot{margin-top:8px}
-  .shot.bug:not(.small) img{aspect-ratio:760/516;object-position:0 0}
 }
 
 /* Each group has a heading and intro across the top. Each case study in it is a row,
@@ -275,4 +271,33 @@ html[data-palette="318"]{
   --quiet:#e9ebe9; --hover:#eaf0ec; --control:#6f7d79; --list-wash:#e5e4da;
   --cart-wash:#d6e3dc; --shade:#0f261f44; --shade-light:#0f261f0c; --shade-video:#0f261f22;
   --sepia:#324e2a;
+}
+
+/* Phones show every picture whole, with a button that opens a larger view.
+   Upright, that view shows part of the picture at a readable size. Sideways, all of it fits. */
+.enlarge{display:none}
+@media(max-width:700px){
+  .enlarge{display:block;width:100%;min-height:44px;margin-top:8px;padding:7px 14px;border:1px solid var(--control);border-radius:6px;font-size:14px;font-weight:600}
+  .recording>.enlarge{border-width:0;background:var(--ink);color:#fff}
+  .recording>.playback+.enlarge{border-left:1px solid var(--muted)}
+}
+:root:has(.viewer[open]){overflow:hidden}
+.viewer{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--ink);color:#fff}
+.viewer[open]{display:flex;flex-direction:column}
+.viewer::backdrop{background:var(--ink)}
+.viewer-bar{flex:none;display:flex;gap:8px;padding:10px}
+.viewer-bar button{min-width:76px;min-height:44px;padding:0 14px;border-radius:6px;background:#fff;color:var(--ink);font-size:15px;font-weight:600}
+.viewer-bar .viewer-close{margin-left:auto}
+.viewer-stage{flex:1;min-width:0;min-height:0;display:flex;overflow:auto;overscroll-behavior:contain;container-type:size}
+.viewer-stage>*{flex:none;display:block;margin:auto;width:min(100cqw,100cqh*var(--ratio));max-width:none;height:auto;aspect-ratio:var(--ratio);border-radius:0;box-shadow:none}
+.viewer[data-zoomed] .viewer-stage>*{width:min(300cqw,100cqh*var(--ratio))}
+.viewer[data-zoomed] .viewer-stage>video{width:min(200cqw,100cqh*var(--ratio))}
+.viewer-hint{flex:none;min-height:3em;margin:0;padding:10px 16px 14px;font-size:15px;line-height:1.45;text-align:center;text-wrap:balance}
+.viewer button:focus-visible,.viewer-stage:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.viewer-bar button:focus-visible{outline-offset:2px}
+@media(orientation:landscape){
+  .viewer[open]{flex-direction:row-reverse}
+  .viewer-bar{flex-direction:column}.viewer-bar .viewer-close{order:-1;margin:0}
+  .viewer-hint{display:none}
+  .viewer[data-zoomed] .viewer-stage>*,.viewer[data-zoomed] .viewer-stage>video{width:200cqw}
 }
